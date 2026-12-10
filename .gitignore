@@ -1,0 +1,46 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Backend temporary and private data
+backend/uploads/
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/.metadata
+
+# Android local configuration and signing keys
+mobile/android/local.properties
+mobile/android/key.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+
+# Temporary backend backups and debug images
+backend/main_backup*.py
+/table_binary.png
+/table_detection.png
