@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../config/api_config.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
@@ -320,7 +322,7 @@ class _CBCReviewPageState extends State<CBCReviewPage> {
 
     try {
       final response = await http.post(
-        Uri.parse('http://10.0.2.2:8000/review-report'),
+        Uri.parse('${ApiConfig.baseUrl}/review-report'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
           'values': values,
@@ -410,7 +412,7 @@ class _CBCReviewPageState extends State<CBCReviewPage> {
 
     try {
       final response = await http.post(
-        Uri.parse('http://10.0.2.2:8000/analyze'),
+        Uri.parse('${ApiConfig.baseUrl}/analyze'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'review_id': _reviewId}),
       );

@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../config/api_config.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
@@ -164,7 +166,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _openSavedTestResult(BuildContext context) async {
     try {
       final response = await http.post(
-        Uri.parse('http://10.0.2.2:8000/analyze'),
+        Uri.parse('${ApiConfig.baseUrl}/analyze'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'review_id': 'b4177b0d-01a8-4131-a10e-004290d81e49'}),
       );
@@ -202,7 +204,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _openNormalCbcAnomalyTestResult(BuildContext context) async {
     try {
       final response = await http.post(
-        Uri.parse('http://10.0.2.2:8000/analyze'),
+        Uri.parse('${ApiConfig.baseUrl}/analyze'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'review_id': 'e3b725e6-1739-4353-95f0-e0598ee56bfd'}),
       );
@@ -240,7 +242,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _openHighCbcAnomalyTestResult(BuildContext context) async {
     try {
       final response = await http.post(
-        Uri.parse('http://10.0.2.2:8000/analyze'),
+        Uri.parse('${ApiConfig.baseUrl}/analyze'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'review_id': 'e3b725e6-1739-4353-95f0-e0598ee56bfd'}),
       );
@@ -396,7 +398,7 @@ class _HomePageState extends State<HomePage> {
       // Upload report.
       final uploadRequest = http.MultipartRequest(
         'POST',
-        Uri.parse('http://10.0.2.2:8000/upload-report'),
+        Uri.parse('${ApiConfig.baseUrl}/upload-report'),
       );
 
       uploadRequest.files.add(
@@ -419,7 +421,7 @@ class _HomePageState extends State<HomePage> {
       // Extract CBC measurements.
       final extractRequest = http.MultipartRequest(
         'POST',
-        Uri.parse('http://10.0.2.2:8000/extract-text'),
+        Uri.parse('${ApiConfig.baseUrl}/extract-text'),
       );
 
       extractRequest.files.add(
