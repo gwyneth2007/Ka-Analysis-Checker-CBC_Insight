@@ -1,7 +1,5 @@
 
 from pathlib import Path
-from turtle import width
-
 import joblib
 import pandas as pd
 import math
