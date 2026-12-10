@@ -8,6 +8,7 @@ import math
 import shutil
 import uuid
 import pytesseract
+import os
 import cv2
 import numpy as np
 import re
@@ -23,6 +24,14 @@ from pydantic import BaseModel, Field
 from fastapi import UploadFile, File
 from pytesseract import Output
 from paddleocr import PaddleOCR
+
+# Configure Tesseract OCR for Windows and Linux.
+if os.name == "nt":
+    pytesseract.pytesseract.tesseract_cmd = (
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
+else:
+    pytesseract.pytesseract.tesseract_cmd = "/usr/bin/tesseract"
 
 
 # Initialize PaddleOCR once when the backend starts
