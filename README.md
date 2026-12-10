@@ -2,67 +2,89 @@
 
 CBC Insight is a mobile application designed to help users understand Complete Blood Count (CBC) laboratory reports through OCR-based data extraction, CBC result interpretation, and machine-learning-based anomaly detection.
 
-The application consists of:
+The application extracts CBC measurements from laboratory reports, allows users to review and confirm the extracted information, and presents understandable interpretations of their results.
 
-- **Flutter:** Mobile application interface.
-- **FastAPI:** Backend API.
-- **PaddleOCR:** Text extraction from CBC reports.
-- **Tesseract OCR:** Additional OCR support.
-- **Isolation Forest:** Unsupervised machine learning for identifying unusual CBC patterns.
+## Key Features
 
-> **Disclaimer:** CBC Insight is an academic prototype and is not a substitute for professional medical advice, diagnosis, or treatment. Its anomaly detection results are not medical diagnoses.
+- **CBC Report Upload** – Upload CBC laboratory reports in supported image or PDF formats.
+- **OCR-Based Data Extraction** – Extract CBC measurements from supported report images using PaddleOCR and Tesseract OCR.
+- **Measurement Review** – Review and correct extracted CBC values and reference ranges before analysis.
+- **CBC Result Interpretation** – Identify measurements as LOW, HIGH, or NORMAL based on the reference ranges provided by the laboratory.
+- **Machine-Learning-Based Anomaly Detection** – Use an Isolation Forest model to assess CBC measurement patterns.
+- **Educational Information** – Provide explanations to help users understand CBC measurements and their purpose.
 
----
+## Technologies Used
 
-## 1. Project Structure
+| Component | Technologies |
+|---|---|
+| Mobile Application | Flutter, Dart |
+| Backend API | Python, FastAPI |
+| OCR | PaddleOCR, Tesseract OCR |
+| Image Processing | OpenCV, Pillow |
+| Machine Learning | Scikit-learn, Isolation Forest |
+| Data Processing | Pandas, NumPy |
+| Model Serialization | Joblib |
+| Database | SQLite |
+
+## Project Structure
 
 ```text
 CBC_Insight/
+|
 |-- backend/
 |   |-- main.py
 |   |-- requirements.txt
-|   `-- cbc_model_bundle.pkl
+|   |-- cbc_model_bundle.pkl
+|   |-- cbc_insight.db       (created locally at runtime)
+|   |-- uploads/             (created locally at runtime)
+|
 |-- mobile/
 |   |-- lib/
-|   `-- pubspec.yaml
-`-- README.md
+|   |-- android/
+|   |-- ios/
+|   |-- pubspec.yaml
+|
+|-- README.md
 ```
 
-The database and uploaded reports are generated locally when the application is used.
-
----
-
-## 2. Backend Setup
+## Backend Setup
 
 ### Prerequisites
 
-Install:
 - Python 3.10
 - Git
 - Tesseract OCR
-- Flutter SDK (for the mobile application)
+- PaddlePaddle
+- Internet connection for installing dependencies and downloading OCR model files when needed
 
-### Step 1: Open the project directory
-
-Open a terminal in the project root:
+### 1. Clone the Repository
 
 ```bash
+git clone https://github.com/gwyneth2007/CBC_Insight.git
 cd CBC_Insight
 ```
 
-### Step 2: Create a Python virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it in Git Bash:
+Activate the environment.
+
+**Git Bash:**
 
 ```bash
 source .venv/Scripts/activate
 ```
 
-### Step 3: Install backend dependencies
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Backend Dependencies
 
 Navigate to the backend directory:
 
@@ -70,107 +92,99 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Install the packages:
+Install the Python dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### Step 4: Install PaddlePaddle
-
-PaddlePaddle is installed separately using its CPU package index:
+Install the CPU version of PaddlePaddle separately:
 
 ```bash
 python -m pip install paddlepaddle==3.2.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
 ```
 
-### Step 5: Install Tesseract OCR
+### 4. Install Tesseract OCR
 
-Install Tesseract OCR separately because it is a system application, not a Python package.
+Tesseract OCR must be installed separately from the Python packages.
 
-Example Windows installation path:
+For Windows, the executable is commonly installed at:
 
 ```text
 C:\Program Files\Tesseract-OCR\tesseract.exe
 ```
 
-Configure its executable path in the backend if it is not automatically detected.
+Make sure Tesseract is accessible through your system PATH or configured for `pytesseract`.
 
-### Step 6: Start the backend server
+### 5. Run the Backend Server
 
-From the `backend` directory:
+From the `backend` directory, run:
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-Keep this terminal open while using the mobile application.
+The API will be available at:
 
-### Step 7: Verify the backend
+```text
+http://127.0.0.1:8000
+```
 
-Open this address in a browser:
+### 6. Verify the Backend
+
+Open the health endpoint:
 
 ```text
 http://127.0.0.1:8000/health
 ```
 
-Expected response:
+The backend should report that the model is loaded and that it has 20 features.
 
-```json
-{
-  "status": "healthy",
-  "model_loaded": true,
-  "feature_count": 20
-}
-```
-
-API documentation:
+Interactive API documentation is available at:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
----
-
-## 3. Flutter Mobile Application Setup
+## Flutter Mobile Application Setup
 
 ### Prerequisites
 
-Install:
 - Flutter SDK
+- Dart SDK
 - Android Studio
 - Android SDK
-- An Android emulator or physical Android device
+- Android emulator or Android device
 
-### Step 1: Navigate to the mobile directory
+### 1. Navigate to the Mobile Directory
 
-Open another terminal from the project root:
+From the project root:
 
 ```bash
 cd mobile
 ```
 
-### Step 2: Install Flutter dependencies
+### 2. Install Flutter Dependencies
 
 ```bash
 flutter pub get
 ```
 
-### Step 3: Check connected devices
+### 3. Check Connected Devices
 
 ```bash
 flutter devices
 ```
 
-### Step 4: Run the application
+### 4. Run the Application
 
-For an Android emulator:
+For the default connected device:
 
 ```bash
 flutter run
 ```
 
-For a connected physical Android device:
+To specify a device:
 
 ```bash
 flutter run -d DEVICE_ID
@@ -178,31 +192,27 @@ flutter run -d DEVICE_ID
 
 Replace `DEVICE_ID` with the identifier displayed by `flutter devices`.
 
----
+## Connecting the Mobile Application to the Backend
 
-## 4. Connecting the Mobile App to the Backend
-
-The backend and mobile application must be able to communicate over the network.
+The backend server must be running before using the mobile application's API-dependent features.
 
 ### Android Emulator
 
-Use:
+Use the following base URL when running the app on an Android emulator:
 
 ```text
 http://10.0.2.2:8000
 ```
 
+The address `10.0.2.2` allows the Android emulator to access the host computer's localhost.
+
 ### Physical Android Device
 
-1. Connect the phone and computer to the same Wi-Fi network.
-2. Find the computer's IPv4 address using:
+When using a physical Android device:
 
-   ```bash
-   ipconfig
-   ```
-
-3. Locate the active Wi-Fi adapter's IPv4 address.
-4. Configure the mobile application's backend URL using that address.
+1. Connect the computer and phone to the same Wi-Fi network.
+2. Find the computer's local IPv4 address using `ipconfig` on Windows.
+3. Configure the mobile application's API base URL using that address.
 
 Example:
 
@@ -210,74 +220,117 @@ Example:
 http://192.168.x.x:8000
 ```
 
-Replace the example address with the computer's actual current IPv4 address.
+Replace the example IP address with the computer's actual IPv4 address.
 
-Make sure the backend is running with `--host 0.0.0.0` and that Windows Firewall allows the connection.
+The backend must be started with `--host 0.0.0.0` so that other devices on the local network can access it. Windows Firewall may also need to allow the connection.
 
----
+## Backend API Endpoints
 
-## 5. Main Backend API Endpoints
+The FastAPI backend provides the following endpoints:
 
-| Endpoint | Purpose |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Returns the API welcome message and running status. |
+| GET | `/health` | Checks backend health and machine-learning model availability. |
+| POST | `/predict` | Performs Isolation Forest anomaly prediction. |
+| POST | `/interpret` | Interprets CBC measurements using their reference ranges. |
+| POST | `/upload-report` | Accepts and validates CBC report uploads in JPG, PNG, and PDF formats. |
+| POST | `/extract-text` | Extracts and processes CBC report text from JPG and PNG images. |
+| POST | `/review-report` | Receives reviewed CBC measurements and reference ranges and saves confirmed reviews. |
+| POST | `/analyze` | Analyzes a saved CBC review and returns available CBC interpretations and anomaly assessment. |
+
+### API Workflow
+
+The main report-processing workflow is:
+
+1. Upload a CBC report.
+2. Extract CBC measurements from the supported report image.
+3. Review and correct the extracted measurements and reference ranges.
+4. Submit the reviewed information for confirmation.
+5. Analyze the confirmed CBC report.
+6. View the CBC interpretations and, when the required measurements are available, the machine-learning anomaly assessment.
+
+## Machine Learning Model
+
+CBC Insight uses an **Isolation Forest** model for unsupervised anomaly detection.
+
+The model assesses patterns across 20 CBC features:
+
+```text
+WBC, LY%, MO%, NE%, EO%, BA%,
+LY#, MO#, NE#, EO#, BA#,
+RBC, HGB, HCT, MCV, MCHC, MCH, RDW, PLT, MPV
+```
+
+The model was configured using the following parameters:
+
+| Parameter | Value |
 |---|---|
-| `/` | Backend welcome endpoint |
-| `/health` | Checks backend and model status |
-| `/predict` | Performs model prediction |
-| `/interpret` | Interprets CBC measurements |
-| `/upload-report` | Uploads a CBC report |
-| `/extract-text` | Extracts text from a report |
-| `/review-report` | Reviews extracted CBC measurements |
-| `/analyze` | Performs CBC analysis |
+| Algorithm | Isolation Forest |
+| Number of Estimators | 300 |
+| Contamination | 0.05 |
+| Random State | 42 |
 
-Interactive API testing is available through `/docs`.
+The trained model and its required feature information are stored in:
 
----
+```text
+backend/cbc_model_bundle.pkl
+```
 
-## 6. Machine Learning Model
+### Understanding the Results
 
-CBC Insight uses an Isolation Forest model for unsupervised anomaly detection.
+CBC Insight provides two different types of assessment:
 
-Model configuration:
+**1. CBC Reference-Range Interpretation**
 
-- Algorithm: Isolation Forest
-- Number of input features: 20
-- Estimators: 300
-- Contamination: 0.05
-- Random state: 42
+Each measurement is compared with the reference range supplied by the laboratory. The result can be classified as:
 
-The model identifies CBC measurement patterns that may be statistically unusual.
+- LOW
+- NORMAL
+- HIGH
 
-- **Not Flagged (1):** No unusual statistical pattern was detected.
-- **Flagged (-1):** An unusual statistical pattern was detected.
+**2. Machine-Learning Anomaly Assessment**
 
-These predictions are separate from the Low, Normal, and High interpretations based on laboratory reference ranges.
+The Isolation Forest model evaluates the overall pattern of the available CBC measurements.
 
-An anomaly does not necessarily indicate a disease, and the absence of an anomaly does not guarantee that a person is healthy.
+- `1` – Not flagged as anomalous.
+- `-1` – Flagged as anomalous.
 
----
+These assessments serve different purposes. A measurement can be within its reference range while the overall pattern is flagged as anomalous, or vice versa.
 
-## 7. Important Notes
+**Important:** The machine-learning model requires all 20 features to perform its anomaly assessment. If some required measurements are missing from a report, CBC reference-range interpretations may still be provided, but the model-based anomaly assessment will not be available.
 
-- The backend must be running before the mobile application can communicate with it.
-- The `cbc_model_bundle.pkl` file is required for machine-learning predictions.
-- The first PaddleOCR initialization may download OCR model files.
-- The SQLite database and uploaded reports are generated during application use.
-- Do not upload personal patient reports, database files, credentials, or other sensitive information to a public repository.
-- Keep Python dependencies and environment-specific configuration consistent when setting up the project on another computer.
+An anomaly flag is not a medical diagnosis. Likewise, a result that is not flagged as anomalous does not establish that a person is healthy.
 
----
+## Database and File Storage
 
-## 8. Technologies Used
+CBC Insight uses SQLite for persistent storage of confirmed CBC reviews.
 
-- Flutter
-- Dart
-- Python
-- FastAPI
-- PaddleOCR
-- Tesseract OCR
-- OpenCV
-- Pandas
-- NumPy
-- Scikit-learn
-- Isolation Forest
-- SQLite
+The database is created locally in the backend directory:
+
+```text
+backend/cbc_insight.db
+```
+
+Uploaded report files are stored locally in:
+
+```text
+backend/uploads/
+```
+
+These files and the database are generated during application use and are not required to be included in the source repository.
+
+## Important Notes
+
+- The trained model bundle `cbc_model_bundle.pkl` must be available in the backend directory for model-based analysis.
+- PaddleOCR may initialize or download its OCR model files during its first use.
+- The `/upload-report` endpoint accepts JPG, PNG, and PDF files. However, the current `/extract-text` endpoint processes JPG and PNG images only.
+- Extracted measurements and reference ranges should be reviewed and confirmed before analysis.
+- The availability of machine-learning anomaly assessment depends on whether all 20 required CBC features are present.
+- Do not commit patient reports, personal medical information, local database files, or other sensitive data to the repository.
+
+## Disclaimer
+
+CBC Insight is an academic project and is intended for educational and informational purposes only.
+
+The application does not replace professional medical advice, diagnosis, or treatment. Its interpretations and machine-learning assessments should not be used as the sole basis for medical decisions. Users should consult qualified healthcare professionals for the interpretation of laboratory results and any health-related concerns.
