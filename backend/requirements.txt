@@ -1,0 +1,11 @@
+fastapi==0.162.5
+uvicorn==0.54.0
+joblib==1.6.0
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.6.1
+pytesseract==0.3.13
+opencv-python==5.1.0.95
+Pillow==12.3.0
+python-multipart==0.0.32
+paddleocr==3.2.0
